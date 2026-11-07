@@ -14,10 +14,6 @@
     disko.inputs.nixpkgs.follows = "nixpkgs";
     impermanence.url = "github:nix-community/impermanence";
     impermanence.inputs.home-manager.follows = "home-manager";
-    opencode = {
-      url = "github:anomalyco/opencode";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     niri.url = "github:sodiboo/niri-flake";
     sops-nix.url = "github:Mic92/sops-nix";
     sops-nix.inputs.nixpkgs.follows = "nixpkgs";
@@ -27,6 +23,8 @@
       repo = "creamlinux-installer";
       flake = false;
     };
+
+    llm-agents.url = "github:numtide/llm-agents.nix";
   };
   outputs = inputs @ {
     self,
@@ -36,7 +34,6 @@
     nixpkgs,
     home-manager,
     creamlinux-installer,
-    opencode,
     sops-nix,
     ...
   }: let

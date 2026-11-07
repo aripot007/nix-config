@@ -67,6 +67,7 @@ in {
       "steam-unwrapped"
       "discord"
       "terraform"
+      "reaper"
     ];
 
   home.packages = with pkgs; [
@@ -84,7 +85,9 @@ in {
     # alsa-utils
     # pulseaudio
     wob
-    inputs.opencode.packages.${pkgs.system}.default
+    # inputs.opencode.packages.${pkgs.system}.default
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.zcode
     discord
     alsa-utils
     libX11.dev
@@ -104,6 +107,8 @@ in {
 
     cargo
     rustc
+
+    reaper
   ];
 
   programs.go = {
@@ -131,6 +136,21 @@ in {
   };
 
   programs.kitty.enable = true;
+
+  # i18n.inputMethod = {
+  #   enable = true;
+  #   type = "fcitx5";
+  #   fcitx5.addons = with pkgs; [
+  #     fcitx5-mozc-ut
+  #     fcitx5-gtk
+  #     qt6Packages.fcitx5-configtool
+  #   ];
+  # };
+  #
+  # # Would normally set this to fcitx, but kitty only supports ibus, and fcitx
+  # # provides an ibus interface. Can't use ibus for e.g. QT_IM_MODULE though,
+  # # because that at least breaks mumble
+  # home.sessionVariables.GLFW_IM_MODULE = "ibus";
 
   xdg.configFile."sway/config".text = ''
     exec {
