@@ -25,6 +25,10 @@
     };
 
     llm-agents.url = "github:numtide/llm-agents.nix";
+    musnix = {
+      url = "github:musnix/musnix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
   outputs = inputs @ {
     self,
@@ -53,6 +57,7 @@
         impermanence.nixosModules.impermanence
         nixos-hardware.nixosModules.framework-16-amd-ai-300-series
         sops-nix.nixosModules.sops
+        inputs.musnix.nixosModules.musnix
         ./rustic.nix
         ./disko-config.nix
         ./configuration.nix
@@ -65,7 +70,7 @@
 
           users.users.aristide = {
             isNormalUser = true;
-            extraGroups = ["wheel" "video" users.groups.backups.name];
+            extraGroups = ["wheel" "video" users.groups.backups.name "audio"];
             packages = [inputs.home-manager.packages."x86_64-linux".default];
             initialHashedPassword = "$y$j9T$Lvd3ywzpKCyzP1mv/2DTH0$wOMAjMrBWDZUHXArA7061AwnYsPKcF0vzOD6ZPxu6kD";
             hashedPasswordFile = "/persist/secrets/passwords/aristide";

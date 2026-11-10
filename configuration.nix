@@ -8,6 +8,7 @@
   imports = [
     ./hardware-configuration.nix
     ./backups.nix
+    ./audio.nix
   ];
 
   security.sudo.extraConfig = "Defaults lecture = never";
