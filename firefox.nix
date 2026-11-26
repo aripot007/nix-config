@@ -2,10 +2,14 @@
   config,
   lib,
   pkgs,
+  inputs,
   ...
 }: {
   programs.firefox = {
     enable = true;
+
+    package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.firefox;
+
     profiles.default = {
       id = 0;
       isDefault = true;
