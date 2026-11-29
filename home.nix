@@ -86,8 +86,7 @@ in {
     # pulseaudio
     wob
     # inputs.opencode.packages.${pkgs.system}.default
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode
-    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.zcode
+    # inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
     discord
     alsa-utils
     libX11.dev

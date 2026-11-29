@@ -96,6 +96,7 @@
           ./git.nix
           ./firefox.nix
           ./niri.nix
+          ./opencode.nix
           den.den.homes.x86_64-linux."aristide@tartiflex".mainModule
         ];
       };
