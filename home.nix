@@ -70,7 +70,11 @@ in {
       "reaper"
     ];
 
+  # Claude skills
+  home.file.".claude/skills/nix-managed".source = config.lib.file.mkOutOfStoreSymlink "/home/aristide/.config/nixos/skills/";
+
   home.packages = with pkgs; [
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
     waybar
     swaylock
     # foot
@@ -85,8 +89,6 @@ in {
     # alsa-utils
     # pulseaudio
     wob
-    # inputs.opencode.packages.${pkgs.system}.default
-    # inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.opencode2
     discord
     alsa-utils
     libX11.dev
