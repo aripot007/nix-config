@@ -3,7 +3,8 @@
   config,
   pkgs,
   ...
-}: {
+}:
+{
   options.programs.rustic = {
     # repository = lib.mkOption {
     #   description = "Repository configuration";
@@ -23,7 +24,7 @@
       description = "Backup configuration";
       type = lib.types.attrsOf (
         lib.types.submodule (
-          {name, ...}: {
+          { name, ... }: {
             options = {
               as-path = lib.mkOption {
                 description = "Specifies the path for the backup when the source contains a single path.";
@@ -70,26 +71,28 @@
               hooks = lib.mkOption {
                 description = "Hooks to run before and after backing up the defined sources.";
                 default = null;
-                type = lib.types.nullOr (lib.types.submodule {
-                  options = {
-                    run-before = lib.mkOption {
-                      description = "Run the given commands before execution";
-                      type = with lib.types; nullOr (listOf str);
+                type = lib.types.nullOr (
+                  lib.types.submodule {
+                    options = {
+                      run-before = lib.mkOption {
+                        description = "Run the given commands before execution";
+                        type = with lib.types; nullOr (listOf str);
+                      };
+                      run-after = lib.mkOption {
+                        description = "Run the given commands after successful execution";
+                        type = with lib.types; nullOr (listOf str);
+                      };
+                      run-failed = lib.mkOption {
+                        description = "Run the given commands after failed execution";
+                        type = with lib.types; nullOr (listOf str);
+                      };
+                      run-finally = lib.mkOption {
+                        description = "Run the given commands after every execution";
+                        type = with lib.types; nullOr (listOf str);
+                      };
                     };
-                    run-after = lib.mkOption {
-                      description = "Run the given commands after successful execution";
-                      type = with lib.types; nullOr (listOf str);
-                    };
-                    run-failed = lib.mkOption {
-                      description = "Run the given commands after failed execution";
-                      type = with lib.types; nullOr (listOf str);
-                    };
-                    run-finally = lib.mkOption {
-                      description = "Run the given commands after every execution";
-                      type = with lib.types; nullOr (listOf str);
-                    };
-                  };
-                });
+                  }
+                );
               };
             };
           }
@@ -97,27 +100,28 @@
       );
     };
   };
-  config = let
-    toml = pkgs.formats.toml {};
-  in {
-    environment.etc =
-      lib.mapAttrs' (
-        name: backup_opt: let
+  config =
+    let
+      toml = pkgs.formats.toml { };
+    in
+    {
+      environment.etc = lib.mapAttrs' (
+        name: backup_opt:
+        let
           backup = lib.filterAttrsRecursive (n: v: v != null) backup_opt;
         in
-          lib.nameValuePair "rustic/backup-${name}.toml" {
-            source = toml.generate "backup-${name}.toml" {
-              backup.snapshots = [
-                (
-                  {
-                    name = name;
-                  }
-                  // backup
-                )
-              ];
-            };
-          }
-      )
-      config.programs.rustic.backups;
-  };
+        lib.nameValuePair "rustic/backup-${name}.toml" {
+          source = toml.generate "backup-${name}.toml" {
+            backup.snapshots = [
+              (
+                {
+                  name = name;
+                }
+                // backup
+              )
+            ];
+          };
+        }
+      ) config.programs.rustic.backups;
+    };
 }

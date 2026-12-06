@@ -1,3 +1,3 @@
-{...}: {
+{ ... }: {
   musnix.enable = true;
 }

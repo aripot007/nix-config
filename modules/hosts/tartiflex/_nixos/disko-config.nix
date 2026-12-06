@@ -14,7 +14,10 @@
                 type = "filesystem";
                 format = "vfat";
                 mountpoint = "/boot";
-                mountOptions = [ "defaults" "umask=0077" ];
+                mountOptions = [
+                  "defaults"
+                  "umask=0077"
+                ];
               };
             };
             luks = {
@@ -60,11 +63,17 @@
               subvolumes = {
                 "@rootfs" = {
                   mountpoint = "/";
-                  mountOptions = [ "compress=zstd:1" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd:1"
+                    "noatime"
+                  ];
                 };
                 "@nix" = {
                   mountpoint = "/nix";
-                  mountOptions = [ "compress=zstd:1" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd:1"
+                    "noatime"
+                  ];
                 };
                 "@home" = {
                   mountpoint = "/home";
@@ -72,12 +81,21 @@
                 };
                 "@persist" = {
                   mountpoint = "/persist";
-                  mountOptions = [ "compress=zstd:1" "noatime" ];
+                  mountOptions = [
+                    "compress=zstd:1"
+                    "noatime"
+                  ];
                 };
                 # Separate subvolume for logs, excluded from backups
                 "@logs" = {
                   mountpoint = "/logs";
-                  mountOptions = [ "compress=zstd" "noatime" "noexec" "nosuid" "nodev" ];
+                  mountOptions = [
+                    "compress=zstd"
+                    "noatime"
+                    "noexec"
+                    "nosuid"
+                    "nodev"
+                  ];
                 };
               };
             };

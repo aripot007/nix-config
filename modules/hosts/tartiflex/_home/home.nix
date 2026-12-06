@@ -4,10 +4,12 @@
   lib,
   inputs,
   ...
-}: let
+}:
+let
   defaultWallpaper = "${pkgs.nixos-artwork.wallpapers.simple-dark-gray.gnomeFilePath}";
   dotfiles_dir = "${config.home.homeDirectory}/.config/nixos";
-in {
+in
+{
   # Home Manager needs a bit of information about you and the
   # paths it should manage.
   home.username = "aristide";
@@ -62,7 +64,8 @@ in {
   #
   xdg.configFile."nvim".source = config.lib.file.mkOutOfStoreSymlink "${dotfiles_dir}/nvim";
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
     builtins.elem (lib.getName pkg) [
       "steam-unwrapped"
       "discord"
@@ -71,7 +74,8 @@ in {
     ];
 
   # Claude skills
-  home.file.".claude/skills/nix-managed".source = config.lib.file.mkOutOfStoreSymlink "/home/aristide/.config/nixos/skills/";
+  home.file.".claude/skills/nix-managed".source =
+    config.lib.file.mkOutOfStoreSymlink "/home/aristide/.config/nixos/skills/";
 
   home.packages = with pkgs; [
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.claude-code
@@ -130,7 +134,7 @@ in {
       obs-livesplit-one
       obs-backgroundremoval
       obs-pipewire-audio-capture
-      obs-vaapi #optional AMD hardware acceleration
+      obs-vaapi # optional AMD hardware acceleration
       obs-gstreamer
       obs-vkcapture
     ];

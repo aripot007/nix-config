@@ -3,14 +3,19 @@
   config,
   lib,
   ...
-}: let
+}:
+let
   btrfs_device = "/dev/mapper/vg0-system";
   mount_dir = "/tmp/btrfs-backups/subvolumes";
   snapshots_dir = "${mount_dir}/rustic-backup-snapshots";
   subvol_root = name: "${snapshots_dir}/${name}";
   prepare_btrfs = pkgs.writeShellApplication {
     name = "prepare_btrfs_backup";
-    runtimeInputs = [pkgs.btrfs-progs pkgs.mount pkgs.e2fsprogs];
+    runtimeInputs = [
+      pkgs.btrfs-progs
+      pkgs.mount
+      pkgs.e2fsprogs
+    ];
     text = ''
       echo "Preparing BTRFS backups ..."
 
@@ -47,7 +52,11 @@
 
   cleanup_btrfs = pkgs.writeShellApplication {
     name = "cleanup_btrfs_backup";
-    runtimeInputs = [pkgs.btrfs-progs pkgs.umount pkgs.busybox];
+    runtimeInputs = [
+      pkgs.btrfs-progs
+      pkgs.umount
+      pkgs.busybox
+    ];
     text = ''
       echo "Cleaning up BTRFS backups ..."
 
@@ -74,7 +83,8 @@
       fi
     '';
   };
-in {
+in
+{
   environment.systemPackages = with pkgs; [
     rustic
   ];
@@ -84,26 +94,32 @@ in {
   };
 
   programs.rustic.backups = {
-    btrfs = let
-      prepend_root = subvol: let
-        root = subvol_root subvol;
+    btrfs =
+      let
+        prepend_root =
+          subvol:
+          let
+            root = subvol_root subvol;
+          in
+          map (
+            s:
+            if lib.strings.hasPrefix "!" s then
+              "!${root}" + (builtins.substring 1 (builtins.stringLength s) s)
+            else
+              root + s
+          );
       in
-        map (
-          s:
-            if lib.strings.hasPrefix "!" s
-            then "!${root}" + (builtins.substring 1 (builtins.stringLength s) s)
-            else root + s
-        );
-    in {
-      as-path = "/btrfs/";
-      sources = [snapshots_dir];
-      hooks = {
-        run-before = ["${prepare_btrfs}/bin/prepare_btrfs_backup"];
-        run-finally = ["${cleanup_btrfs}/bin/cleanup_btrfs_backup"];
-      };
+      {
+        as-path = "/btrfs/";
+        sources = [ snapshots_dir ];
+        hooks = {
+          run-before = [ "${prepare_btrfs}/bin/prepare_btrfs_backup" ];
+          run-finally = [ "${cleanup_btrfs}/bin/cleanup_btrfs_backup" ];
+        };
 
-      globs =
-        ["*"]
+        globs = [
+          "*"
+        ]
         ++ prepend_root "@home/aristide" [
           "!/.cache/"
           "!/.npm"
@@ -148,7 +164,7 @@ in {
           # Steam games
           "/.config/unity3d" # Overcooked
         ];
-    };
+      };
   };
 
   # systemd.services."backups" = {

@@ -3,13 +3,14 @@
   lib,
   pkgs,
   ...
-}: {
+}:
+{
   fileSystems."/persist".neededForBoot = true;
   fileSystems."/logs".neededForBoot = true;
 
   boot.initrd.systemd.services.rollback = {
     description = "Rollback BTRFS root subvolume";
-    wantedBy = ["initrd.target"];
+    wantedBy = [ "initrd.target" ];
     requires = [
       "dev-mapper-crypted.device"
     ];
@@ -17,7 +18,7 @@
       "local-fs-pre.target"
       "dev-mapper-crypted.device"
     ];
-    before = ["sysroot.mount"];
+    before = [ "sysroot.mount" ];
     unitConfig.DefaultDependencies = "no";
     serviceConfig.Type = "oneshot";
     script = ''

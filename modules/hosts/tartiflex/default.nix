@@ -2,13 +2,14 @@
   inputs,
   den,
   ...
-}: {
-  den.hosts.x86_64-linux.tartiflex.users.aristide = {};
+}:
+{
+  den.hosts.x86_64-linux.tartiflex.users.aristide = { };
 
   den.aspects.tartiflex = {
-    includes = [den.batteries.hostname];
+    includes = [ den.batteries.hostname ];
 
-    nixos = {pkgs, ...}: {
+    nixos = { pkgs, ... }: {
       _module.args.inputs = inputs;
 
       imports = [
@@ -22,15 +23,22 @@
         ./_nixos/configuration.nix
         ./_nixos/impermanence.nix
         ./_nixos/secrets.nix
-        ({...}: rec {
+        ({ ... }: rec {
           users.groups = {
-            backups = {name = "backups";};
+            backups = {
+              name = "backups";
+            };
           };
 
           users.users.aristide = {
             isNormalUser = true;
-            extraGroups = ["wheel" "video" users.groups.backups.name "audio"];
-            packages = [inputs.home-manager.packages."x86_64-linux".default];
+            extraGroups = [
+              "wheel"
+              "video"
+              users.groups.backups.name
+              "audio"
+            ];
+            packages = [ inputs.home-manager.packages."x86_64-linux".default ];
             initialHashedPassword = "$y$j9T$Lvd3ywzpKCyzP1mv/2DTH0$wOMAjMrBWDZUHXArA7061AwnYsPKcF0vzOD6ZPxu6kD";
             hashedPasswordFile = "/persist/secrets/passwords/aristide";
           };
@@ -41,7 +49,7 @@
         })
       ];
 
-      environment.systemPackages = [pkgs.hello];
+      environment.systemPackages = [ pkgs.hello ];
     };
   };
 }

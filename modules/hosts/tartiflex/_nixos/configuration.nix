@@ -4,7 +4,8 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   imports = [
     ./hardware-configuration.nix
     ./backups.nix
@@ -13,7 +14,10 @@
 
   security.sudo.extraConfig = "Defaults lecture = never";
 
-  nix.settings.experimental-features = ["nix-command" "flakes"];
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
 
   # # nix.gc = {
   # #   automatic = true;
@@ -55,7 +59,7 @@
   services.desktopManager.gnome.enable = true;
 
   security.polkit.enable = true;
-  security.pam.services.swaylock = {};
+  security.pam.services.swaylock = { };
 
   programs.sway.enable = true;
 
@@ -77,9 +81,9 @@
   networking.firewall = {
     enable = true;
     # Always allow traffic from your Tailscale network
-    trustedInterfaces = [config.services.tailscale.interfaceName];
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
     # Allow the Tailscale UDP port through the firewall
-    allowedUDPPorts = [config.services.tailscale.port];
+    allowedUDPPorts = [ config.services.tailscale.port ];
   };
 
   # Force tailscaled to use nftables (Critical for clean nftables-only systems)
@@ -112,7 +116,7 @@
     wget
     git
     steam-run
-    (import inputs.creamlinux-installer {inherit pkgs;})
+    (import inputs.creamlinux-installer { inherit pkgs; })
     openconnect
   ];
 
@@ -126,7 +130,8 @@
   };
   programs.gamemode.enable = true;
 
-  nixpkgs.config.allowUnfreePredicate = pkg:
+  nixpkgs.config.allowUnfreePredicate =
+    pkg:
     builtins.elem (lib.getName pkg) [
       "steam"
       "steam-unwrapped"

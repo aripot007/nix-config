@@ -1,5 +1,5 @@
-{inputs, ...}: {
-  den.homes.x86_64-linux."aristide@tartiflex" = {};
+{ inputs, ... }: {
+  den.homes.x86_64-linux."aristide@tartiflex" = { };
 
   den.aspects."aristide@tartiflex".homeManager = {
     _module.args.inputs = inputs;

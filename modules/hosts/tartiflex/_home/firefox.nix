@@ -4,7 +4,8 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   programs.firefox = {
     enable = true;
 
@@ -43,7 +44,7 @@
               }
             ];
             icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-            definedAliases = ["@np"];
+            definedAliases = [ "@np" ];
           };
 
           "Nix Options" = {
@@ -63,7 +64,7 @@
               }
             ];
             icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-            definedAliases = ["@no"];
+            definedAliases = [ "@no" ];
           };
 
           "NixOS Wiki" = {
@@ -79,7 +80,7 @@
               }
             ];
             icon = "${pkgs.nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake.svg";
-            definedAliases = ["@nw"];
+            definedAliases = [ "@nw" ];
           };
         };
       };
@@ -112,41 +113,43 @@
       OfferToSaveLogins = false;
 
       # Extensions
-      ExtensionSettings = let
-        moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
-      in {
-        "*".installation_mode = "blocked";
+      ExtensionSettings =
+        let
+          moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
+        in
+        {
+          "*".installation_mode = "blocked";
 
-        # uBlock origins
-        "uBlock0@raymondhill.net" = {
-          install_url = moz "ublock-origin";
-          installation_mode = "force_installed";
-          updates_disabled = false;
-        };
+          # uBlock origins
+          "uBlock0@raymondhill.net" = {
+            install_url = moz "ublock-origin";
+            installation_mode = "force_installed";
+            updates_disabled = false;
+          };
 
-        # Bitwarden
-        "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
-          install_url = moz "bitwarden-password-manager";
-          installation_mode = "force_installed";
-          updates_disabled = false;
-          default_area = "navbar";
-          allowed_in_private_browsing = true;
-        };
+          # Bitwarden
+          "{446900e4-71c2-419f-a6a7-df9c091e268b}" = {
+            install_url = moz "bitwarden-password-manager";
+            installation_mode = "force_installed";
+            updates_disabled = false;
+            default_area = "navbar";
+            allowed_in_private_browsing = true;
+          };
 
-        # Privacy badger
-        "jid1-MnnxcxisBPnSXQ@jetpack" = {
-          install_url = moz "privacy-badger17";
-          installation_mode = "force_installed";
-          updates_disabled = false;
-        };
+          # Privacy badger
+          "jid1-MnnxcxisBPnSXQ@jetpack" = {
+            install_url = moz "privacy-badger17";
+            installation_mode = "force_installed";
+            updates_disabled = false;
+          };
 
-        # Vimium
-        "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
-          install_url = moz "vimium-ff";
-          installation_mode = "force_installed";
-          updates_disabled = false;
+          # Vimium
+          "{d7742d87-e61d-4b78-b8a1-b469842139fa}" = {
+            install_url = moz "vimium-ff";
+            installation_mode = "force_installed";
+            updates_disabled = false;
+          };
         };
-      };
 
       # Extension configuration
       "3rdparty".Extensions = {
