@@ -3,7 +3,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
     import-tree.url = "github:denful/import-tree";
-    den.url = "github:denful/den";
+    den.url = "github:denful/den/latest";
 
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
     nixos-hardware = {
