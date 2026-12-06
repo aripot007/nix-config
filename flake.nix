@@ -1,5 +1,7 @@
 {
   inputs = {
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    flake-parts.inputs.nixpkgs-lib.follows = "nixpkgs";
     import-tree.url = "github:denful/import-tree";
     den.url = "github:denful/den";
 
@@ -32,74 +34,6 @@
 
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
   };
-  outputs = inputs @ {
-    self,
-    nixos-hardware,
-    disko,
-    impermanence,
-    nixpkgs,
-    home-manager,
-    creamlinux-installer,
-    sops-nix,
-    ...
-  }: let
-    den =
-      (inputs.nixpkgs.lib.evalModules {
-        modules = [(inputs.import-tree ./modules)];
-        specialArgs.inputs = inputs;
-      }).config;
 
-    inherit (den.den.hosts.x86_64-linux) tartiflex;
-  in {
-    nixosConfigurations.tartiflex = nixpkgs.lib.nixosSystem {
-      specialArgs = {inherit inputs;};
-
-      modules = [
-        disko.nixosModules.disko
-        impermanence.nixosModules.impermanence
-        nixos-hardware.nixosModules.framework-16-amd-ai-300-series
-        sops-nix.nixosModules.sops
-        inputs.musnix.nixosModules.musnix
-        ./rustic.nix
-        ./disko-config.nix
-        ./configuration.nix
-        ./impermanence.nix
-        ./secrets.nix
-        rec {
-          users.groups = {
-            backups = {name = "backups";};
-          };
-
-          users.users.aristide = {
-            isNormalUser = true;
-            extraGroups = ["wheel" "video" users.groups.backups.name "audio"];
-            packages = [inputs.home-manager.packages."x86_64-linux".default];
-            initialHashedPassword = "$y$j9T$Lvd3ywzpKCyzP1mv/2DTH0$wOMAjMrBWDZUHXArA7061AwnYsPKcF0vzOD6ZPxu6kD";
-            hashedPasswordFile = "/persist/secrets/passwords/aristide";
-          };
-
-          users.mutableUsers = false;
-
-          hardware.inputmodule.enable = true;
-        }
-
-        tartiflex.mainModule
-      ];
-    };
-
-    homeConfigurations = {
-      "aristide@tartiflex" = home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.x86_64-linux;
-        extraSpecialArgs = {inherit inputs;};
-        modules = [
-          ./home.nix
-          ./git.nix
-          ./firefox.nix
-          ./niri.nix
-          ./opencode.nix
-          den.den.homes.x86_64-linux."aristide@tartiflex".mainModule
-        ];
-      };
-    };
-  };
+  outputs = inputs: inputs.flake-parts.lib.mkFlake {inherit inputs;} (inputs.import-tree ./modules);
 }
