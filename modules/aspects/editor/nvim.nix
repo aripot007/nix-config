@@ -21,6 +21,7 @@
       {
         lazyvim-extras,
         nvim-plugins,
+        nvim-treesitter-parsers,
         pkgs,
         lib,
         ...
@@ -83,6 +84,10 @@
             basedpyright # lang.python
             yaml-language-server # lang.yaml
           ];
+
+          treesitterParsers = map (name: pkgs.vimPlugins.nvim-treesitter-parsers.${name}) (
+            lib.unique (lib.flatten nvim-treesitter-parsers)
+          );
 
           configFiles = ./lazyvim;
 

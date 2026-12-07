@@ -23,6 +23,11 @@ in
     den.aspects.editor.nvim.
   '';
 
+  den.quirks.nvim-treesitter-parsers.description = ''
+    Treesitter parser names (attributes of pkgs.vimPlugins.nvim-treesitter-parsers) to install
+    beyond what the enabled LazyVim extras bring. Consumed by den.aspects.editor.nvim.
+  '';
+
   den.quirks.persist.description = ''
     System paths to keep across reboots on an impermanent host:
     { directories ? [ ]; files ? [ ]; store ? "state"; }, entries as accepted by
