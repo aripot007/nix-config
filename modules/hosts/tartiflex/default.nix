@@ -9,7 +9,7 @@
   den.aspects.tartiflex = {
     includes = [ den.batteries.hostname ];
 
-    nixos = { pkgs, ... }: {
+    nixos = {
       _module.args.inputs = inputs;
 
       imports = [
@@ -49,7 +49,6 @@
         })
       ];
 
-      environment.systemPackages = [ pkgs.hello ];
     };
   };
 }
