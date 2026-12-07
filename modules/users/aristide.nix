@@ -5,6 +5,7 @@
       den.batteries.define-user
       den.batteries.primary-user
       den.aspects.profiles.dev
+      den.aspects.backup.home
     ];
 
     user = {

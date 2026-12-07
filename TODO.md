@@ -4,7 +4,7 @@
 
 - [x] Phase 1: den skeleton on 26.05, outputs identical to master; nixfmt commit
 - [x] Phase 2: split into aspects, outputs identical
-- [ ] Phase 3: `persist` / `persistHome` / `backup` / `unfree` quirks, backup timer, `fs-diff`
+- [x] Phase 3: `persist` / `persistHome` / `backup` / `unfree` quirks, backup timer, `fs-diff`
 - [ ] Phase 4: host schema (`stateVersion`, `storage.noCoWPartition`)
 - [ ] Phase 5: nvim on lazyvim-nix + `lang.*` aspects
 - [ ] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks, drop the
@@ -24,6 +24,9 @@
       namespace flake (`inputs.den.namespace`), instead of two drifting copies.
 - [ ] Impermanent home: consume `persistHome`; back up aspect-declared paths only.
 - [ ] Consider nh (diff before switch, `nh clean`).
+- [ ] rustic: schedule `prune` (the timer only runs `forget`, so the repo never shrinks).
+- [ ] rustic: snapshots from the old `backup-btrfs` profile carry no tier tag, so tier
+      `forget` never touches them. Tag or forget them by hand once the new tiers have history.
 - [ ] Rollback script (`storage.btrfs-rollback`, pre-existing): `delete_subvolume_recursively`
       joins `dirname "$1"` with `btrfs subvolume list -o` paths, which are relative to the fs
       top. Wrong for `old_rootfs/@…` snapshots holding nested subvolumes (e.g. systemd's

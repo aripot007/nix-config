@@ -24,6 +24,24 @@ in
     `persist`. Declared for hosts with an ephemeral home; no consumer yet.
   '';
 
+  den.quirks.backup.description = ''
+    Paths to back up or leave out:
+    { include ? [ ]; exclude ? [ ]; home ? { include ? [ ]; exclude ? [ ]; }; tier ? "standard"; }.
+    include/exclude are absolute; home.* are relative to the user's home and only valid on
+    user-side aspects (the expose policy stamps the user). Entries may use rustic glob
+    wildcards. Tiers: "critical", "standard" (retention in backup.rustic). Consumed by
+    den.aspects.backup.rustic.
+  '';
+
+  den.policies.expose-backup =
+    { user, ... }:
+    [
+      (pipe.from "backup" [
+        (pipe.transform (e: e // { user = user.userName; }))
+        pipe.expose
+      ])
+    ];
+
   den.policies.expose-unfree =
     { user, ... }:
     [ (pipe.from "unfree" [ pipe.expose ]) ];
@@ -35,5 +53,6 @@ in
   den.schema.user.includes = [
     den.policies.expose-unfree
     den.policies.expose-persist
+    den.policies.expose-backup
   ];
 }

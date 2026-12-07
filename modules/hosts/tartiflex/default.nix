@@ -1,22 +1,22 @@
-{ inputs, den, ... }:
+{ den, ... }:
 {
   den.hosts.x86_64-linux.tartiflex.users.aristide = { };
 
   den.aspects.tartiflex = {
-    includes = [
-      den.aspects.profiles.workstation
-      den.aspects.secrets.sops
+    includes = with den.aspects; [
+      profiles.workstation
+      secrets.sops
+      backup.rustic
+    ];
+
+    # Transition default: back up all of /persist and /home (minus excludes) until home
+    # impermanence lands and only aspect-declared paths are backed up.
+    backup.include = [
+      "/persist"
+      "/home"
     ];
 
     nixos = {
-      # TODO(phase 3): backups, secrets and the backups group move into aspects.
-      imports = [
-        ./_nixos/rustic.nix
-        ./_nixos/backups.nix
-        ./_nixos/secrets.nix
-      ];
-      users.groups.backups.name = "backups";
-
       sops.defaultSopsFile = ../../../secrets/hosts/tartiflex.yaml;
 
       system.stateVersion = "25.11";

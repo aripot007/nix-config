@@ -1,6 +1,13 @@
 {
   # Neovim with a LazyVim config kept outside the store (nvim/ at the repo root), so lazy.nvim
   # can write its lockfile. Mason is disabled there; LSPs and formatters come from extraPackages.
+  # Plugin and tool downloads, re-fetched by lazy.nvim.
+  den.aspects.editor.nvim.backup.home.exclude = [
+    ".local/share/nvim/lazy/"
+    ".local/share/nvim/mason/"
+    ".local/share/nvim/site/"
+  ];
+
   den.aspects.editor.nvim.homeManager =
     { config, pkgs, ... }:
     {
