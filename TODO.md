@@ -12,7 +12,9 @@
 - [x] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks
       - [ ] after the first switch of both: `rm ~/.config/nixos` (compat symlink)
 - [x] Phase 7: nixos-unstable + home-manager master
-- [ ] Phase 8: flake checks; switch, reboot, `fs-diff`, merge
+- [x] Phase 8: flake checks
+- [ ] Switch system + home, reboot, check `fs-diff` and the backup timer, merge into master,
+      delete PLAN.md
 
 ## Backlog
 
