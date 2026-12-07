@@ -4,7 +4,9 @@
     "steam-unwrapped"
   ];
 
-  # Games are re-downloadable; Proton prefixes (compatdata) hold saves and settings.
+  # Saves only: game installs, downloads, shader caches and the Steam runtime are
+  # re-downloadable. Windows games save inside their Proton prefix, under the steamuser profile
+  # (AppData, Documents, Saved Games); the rest of each prefix is a generated Windows runtime.
   den.aspects.gaming.steam.backup = {
     home.exclude = [
       ".local/share/Steam/*"
@@ -13,7 +15,8 @@
       ".steampath"
     ];
     home.include = [
-      ".local/share/Steam/steamapps/compatdata/"
+      ".local/share/Steam/userdata/" # Steam Cloud and local saves, per-game config, screenshots
+      ".local/share/Steam/steamapps/compatdata/*/pfx/drive_c/users/steamuser/"
       ".config/unity3d" # game saves (Overcooked)
     ];
   };
