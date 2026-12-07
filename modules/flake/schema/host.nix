@@ -1,8 +1,8 @@
 { den, ... }:
 {
   # Typed per-host values, read in aspects as `host.<option>`.
+  den.schema.host.isStrict = true;
   den.schema.host.imports = [
-    den.lib.strict
     (
       { lib, ... }:
       {

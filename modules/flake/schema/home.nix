@@ -1,8 +1,8 @@
 { den, ... }:
 {
   # Typed per-home values (standalone homes), read in aspects as `home.<option>`.
+  den.schema.home.isStrict = true;
   den.schema.home.imports = [
-    den.lib.strict
     (
       { lib, ... }:
       {
