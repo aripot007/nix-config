@@ -11,6 +11,18 @@ in
     for both nixpkgs.config.allowUnfreePredicate (host) and the home's.
   '';
 
+  den.quirks.lazyvim-extras.description = ''
+    LazyVim extras to enable, as dotted paths into programs.lazyvim.extras (e.g. "lang.rust"),
+    matching upstream LazyVim's spelling. Lets each lang aspect turn on its own editor support.
+    Consumed by den.aspects.editor.nvim.
+  '';
+
+  den.quirks.nvim-plugins.description = ''
+    Raw LazyVim plugin specs, as { name; lua; }. Each becomes lua/plugins/<name>.lua. For
+    plugins with no LazyVim extra; prefer lazyvim-extras when one exists. Consumed by
+    den.aspects.editor.nvim.
+  '';
+
   den.quirks.persist.description = ''
     System paths to keep across reboots on an impermanent host:
     { directories ? [ ]; files ? [ ]; store ? "state"; }, entries as accepted by

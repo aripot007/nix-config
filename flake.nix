@@ -26,6 +26,11 @@
       flake = false;
     };
 
+    lazyvim = {
+      url = "github:pfassina/lazyvim-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     llm-agents.url = "github:numtide/llm-agents.nix";
     musnix = {
       url = "github:musnix/musnix";

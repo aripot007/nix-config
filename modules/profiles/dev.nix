@@ -9,7 +9,11 @@
     dev.infra
     lang.c
     lang.go
+    lang.nix
+    lang.python
     lang.rust
+    lang.shell
+    lang.yaml
     agent.claude-code
     agent.opencode
   ];

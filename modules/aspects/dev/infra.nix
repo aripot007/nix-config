@@ -1,6 +1,7 @@
 {
   # Kubernetes, GitOps and IaC clients.
   den.aspects.dev.infra.unfree = [ "terraform" ];
+  den.aspects.dev.infra.lazyvim-extras = [ "lang.terraform" ];
   den.aspects.dev.infra.homeManager =
     { pkgs, ... }:
     {

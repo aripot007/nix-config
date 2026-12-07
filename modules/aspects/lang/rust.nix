@@ -1,4 +1,5 @@
 {
+  den.aspects.lang.rust.lazyvim-extras = [ "lang.rust" ];
   den.aspects.lang.rust.homeManager =
     { pkgs, ... }:
     {
