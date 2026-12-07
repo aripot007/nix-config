@@ -1,0 +1,14 @@
+{
+  # Kubernetes, GitOps and IaC clients.
+  den.aspects.dev.infra.homeManager =
+    { pkgs, ... }:
+    {
+      home.packages = with pkgs; [
+        kubectl
+        kubelogin-oidc
+        fluxcd
+        terraform
+        k9s
+      ];
+    };
+}

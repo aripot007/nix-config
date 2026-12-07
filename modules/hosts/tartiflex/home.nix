@@ -1,15 +1,30 @@
-{ inputs, ... }: {
+{ den, ... }:
+{
   den.homes.x86_64-linux."aristide@tartiflex" = { };
 
-  den.aspects."aristide@tartiflex".homeManager = {
-    _module.args.inputs = inputs;
+  # aristide on tartiflex: reaches both the host user and the standalone home.
+  den.aspects."aristide@tartiflex" = {
+    includes = [ den.aspects.profiles.desktop-home ];
 
-    imports = [
-      ./_home/home.nix
-      ./_home/git.nix
-      ./_home/firefox.nix
-      ./_home/niri.nix
-      ./_home/opencode.nix
-    ];
+    homeManager =
+      { lib, pkgs, ... }:
+      {
+        home.stateVersion = "26.05";
+
+        programs.home-manager.enable = true;
+
+        # TODO(phase 3): replaced by the `unfree` quirk.
+        nixpkgs.config.allowUnfreePredicate =
+          pkg:
+          builtins.elem (lib.getName pkg) [
+            "steam-unwrapped"
+            "discord"
+            "terraform"
+            "reaper"
+          ];
+
+        # Unknown purpose, carried over as-is: see TODO.md.
+        home.packages = [ pkgs.libX11.dev ];
+      };
   };
 }

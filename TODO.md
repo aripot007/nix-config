@@ -24,6 +24,8 @@
       namespace flake (`inputs.den.namespace`), instead of two drifting copies.
 - [ ] Impermanent home: consume `persistHome`; back up aspect-declared paths only.
 - [ ] Consider nh (diff before switch, `nh clean`).
+- [ ] `pkgs.libX11.dev` in the tartiflex home has no known purpose (carried over as-is):
+      find what needs it, move it to that aspect or drop it.
 
 ## Deferred, revisit when the trigger hits
 

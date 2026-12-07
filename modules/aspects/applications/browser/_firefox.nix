@@ -1,8 +1,9 @@
+# A function of the flake inputs, returning a home-manager module.
+inputs:
 {
   config,
   lib,
   pkgs,
-  inputs,
   ...
 }:
 {
