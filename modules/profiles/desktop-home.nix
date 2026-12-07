@@ -16,5 +16,6 @@
     gaming.minecraft
     music.reaper
     music.musescore
+    music.tidal
   ];
 }
