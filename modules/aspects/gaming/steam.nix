@@ -1,6 +1,11 @@
 {
+  den.aspects.gaming.steam.unfree = [
+    "steam"
+    "steam-unwrapped"
+  ];
+
   den.aspects.gaming.steam.nixos =
-    { lib, pkgs, ... }:
+    { pkgs, ... }:
     {
       programs.steam = {
         enable = true;
@@ -11,13 +16,5 @@
       programs.gamemode.enable = true;
 
       environment.systemPackages = [ pkgs.steam-run ];
-
-      # TODO(phase 3): replaced by the `unfree` quirk.
-      nixpkgs.config.allowUnfreePredicate =
-        pkg:
-        builtins.elem (lib.getName pkg) [
-          "steam"
-          "steam-unwrapped"
-        ];
     };
 }

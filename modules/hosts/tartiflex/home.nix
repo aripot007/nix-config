@@ -12,21 +12,11 @@
     };
 
     homeManager =
-      { lib, pkgs, ... }:
+      { pkgs, ... }:
       {
         home.stateVersion = "26.05";
 
         programs.home-manager.enable = true;
-
-        # TODO(phase 3): replaced by the `unfree` quirk.
-        nixpkgs.config.allowUnfreePredicate =
-          pkg:
-          builtins.elem (lib.getName pkg) [
-            "steam-unwrapped"
-            "discord"
-            "terraform"
-            "reaper"
-          ];
 
         # Unknown purpose, carried over as-is: see TODO.md.
         home.packages = [ pkgs.libX11.dev ];
