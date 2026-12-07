@@ -1,8 +1,7 @@
-{ inputs, ... }:
 {
   # Settings, search engines and policies live in _firefox.nix.
   den.aspects.applications.browser.firefox = {
-    homeManager.imports = [ (import ./_firefox.nix inputs) ];
+    homeManager.imports = [ ./_firefox.nix ];
 
     backup = {
       home.include = [ ".config/mozilla/firefox" ];

@@ -11,7 +11,7 @@
             out-of-store config, left untracked on disk so nvim keeps working until then)
 - [x] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks
       - [ ] after the first switch of both: `rm ~/.config/nixos` (compat symlink)
-- [ ] Phase 7: nixos-unstable + home-manager master
+- [x] Phase 7: nixos-unstable + home-manager master
 - [ ] Phase 8: flake checks; switch, reboot, `fs-diff`, merge
 
 ## Backlog
