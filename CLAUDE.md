@@ -8,8 +8,6 @@ personal machine, standalone homes for remote hosts.
 - **[DEN.md](DEN.md)**: read before adding or moving an aspect, declaring a host or home, or
   touching quirks or host schema. Verified gotchas and standing decisions.
 - **[TODO.md](TODO.md)**: open work. Update it as items land.
-- **[PLAN.md](PLAN.md)**: the den migration plan and its decisions, while the `den-migration`
-  branch is open. Deleted at merge.
 
 ## Layout
 

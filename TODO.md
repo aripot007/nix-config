@@ -1,20 +1,10 @@
 # TODO
 
-## Now: den migration (branch `den-migration`, phases in PLAN.md)
+## Next
 
-- [x] Phase 1: den skeleton on 26.05, outputs identical to master; nixfmt commit
-- [x] Phase 2: split into aspects, outputs identical
-- [x] Phase 3: `persist` / `persistHome` / `backup` / `unfree` quirks, backup timer, `fs-diff`
-- [x] Phase 4: host schema (`stateVersion`, `storage.noCoWPartition`)
-- [x] Phase 5: nvim on lazyvim-nix + `lang.*` aspects
-      - [ ] after the first `home-manager switch`: `rm -r ~/Projects/nix/config/nvim` (old
-            out-of-store config, left untracked on disk so nvim keeps working until then)
-- [x] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks
-      - [ ] after the first switch of both: `rm ~/.config/nixos` (compat symlink)
-- [x] Phase 7: nixos-unstable + home-manager master
-- [x] Phase 8: flake checks
-- [ ] Switch system + home, reboot, check `fs-diff` and the backup timer, merge into master,
-      delete PLAN.md
+- [ ] First run of the backup timer: `sudo systemctl start rustic-backup`, then
+      `journalctl -u rustic-backup` and `sudo rustic -P backup-standard snapshots`. Expect a large
+      first standard snapshot (browser profiles and Steam saves were never backed up before).
 
 ## Backlog
 
