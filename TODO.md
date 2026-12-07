@@ -24,6 +24,12 @@
       namespace flake (`inputs.den.namespace`), instead of two drifting copies.
 - [ ] Impermanent home: consume `persistHome`; back up aspect-declared paths only.
 - [ ] Consider nh (diff before switch, `nh clean`).
+- [ ] Rollback script (`storage.btrfs-rollback`, pre-existing): `delete_subvolume_recursively`
+      joins `dirname "$1"` with `btrfs subvolume list -o` paths, which are relative to the fs
+      top. Wrong for `old_rootfs/@…` snapshots holding nested subvolumes (e.g. systemd's
+      `/var/lib/machines`), so their 15-day cleanup fails. Check `old_rootfs/` for leftovers.
+- [ ] Persist `/var/lib/systemd/credential.secret` (den impermanence pitfall): without it,
+      systemd-creds secrets encrypted to the host key break on every boot. Unused today?
 - [ ] `pkgs.libX11.dev` in the tartiflex home has no known purpose (carried over as-is):
       find what needs it, move it to that aspect or drop it.
 

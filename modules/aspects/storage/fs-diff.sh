@@ -1,5 +1,6 @@
-#!/usr/bin/env bash
-# fs-diff.sh
+# Usage: fs-diff <old-snapshot> <new-snapshot>
+# Lists files changed in <new-snapshot> since <old-snapshot> (btrfs generation numbers),
+# skipping symlinks and directories: candidates for the `persist` quirk.
 set -euo pipefail
 
 OLD_TRANSID=$(sudo btrfs subvolume find-new "$1" 9999999)
@@ -10,7 +11,7 @@ sudo btrfs subvolume find-new "$2" "$OLD_TRANSID" |
   cut -f17- -d' ' |
   sort |
   uniq |
-  while read path; do
+  while read -r path; do
     path="/$path"
     if [ -L "$path" ]; then
       : # The path is a symbolic link, so is probably handled by NixOS already

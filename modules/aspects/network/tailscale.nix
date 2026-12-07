@@ -1,4 +1,6 @@
 {
+  den.aspects.network.tailscale.persist.directories = [ "/var/lib/tailscale/" ];
+
   den.aspects.network.tailscale.nixos =
     { config, ... }:
     {

@@ -1,5 +1,7 @@
 {
   # NetworkManager with the openconnect VPN plugin and CLI.
+  den.aspects.network.networkmanager.persist.directories = [ "/etc/NetworkManager/system-connections" ];
+
   den.aspects.network.networkmanager.nixos =
     { pkgs, ... }:
     {

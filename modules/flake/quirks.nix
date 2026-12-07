@@ -11,9 +11,29 @@ in
     for both nixpkgs.config.allowUnfreePredicate (host) and the home's.
   '';
 
+  den.quirks.persist.description = ''
+    System paths to keep across reboots on an impermanent host:
+    { directories ? [ ]; files ? [ ]; store ? "state"; }, entries as accepted by
+    environment.persistence. `store` picks the persistent filesystem (see storage.impermanence:
+    "state" → /persist, "logs" → /logs). Consumed by den.aspects.storage.impermanence; ignored
+    on hosts without it.
+  '';
+
+  den.quirks.persistHome.description = ''
+    Home paths (relative to the home directory) to keep across reboots, same shape as
+    `persist`. Declared for hosts with an ephemeral home; no consumer yet.
+  '';
+
   den.policies.expose-unfree =
     { user, ... }:
     [ (pipe.from "unfree" [ pipe.expose ]) ];
 
-  den.schema.user.includes = [ den.policies.expose-unfree ];
+  den.policies.expose-persist =
+    { user, ... }:
+    [ (pipe.from "persist" [ pipe.expose ]) ];
+
+  den.schema.user.includes = [
+    den.policies.expose-unfree
+    den.policies.expose-persist
+  ];
 }
