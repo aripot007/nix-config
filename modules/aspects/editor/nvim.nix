@@ -67,9 +67,7 @@
         programs.lazyvim = {
           enable = true;
 
-          extras = lib.mkMerge (
-            map (extraToAttrs false) fromAspects ++ map (extraToAttrs true) editorExtras
-          );
+          extras = lib.mkMerge (map (extraToAttrs false) fromAspects ++ map (extraToAttrs true) editorExtras);
 
           # Gaps left by lazyvim-nix's (experimental) dependency installation for the enabled
           # extras, plus LazyVim core's Lua tooling, which no extra owns.

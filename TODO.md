@@ -9,8 +9,8 @@
 - [x] Phase 5: nvim on lazyvim-nix + `lang.*` aspects
       - [ ] after the first `home-manager switch`: `rm -r ~/Projects/nix/config/nvim` (old
             out-of-store config, left untracked on disk so nvim keeps working until then)
-- [ ] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks, drop the
-      `~/.config/nixos` compat symlink
+- [x] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks
+      - [ ] after the first switch of both: `rm ~/.config/nixos` (compat symlink)
 - [ ] Phase 7: nixos-unstable + home-manager master
 - [ ] Phase 8: flake checks; switch, reboot, `fs-diff`, merge
 
