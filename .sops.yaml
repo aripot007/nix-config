@@ -1,7 +1,9 @@
+# One file per host under secrets/hosts/. Today every file is encrypted to the admin key only;
+# when a host gets its own age key, give it a creation rule matching just its file.
 keys:
   - &admin age15e54adzegupda8jz6mpgacy3p8fc2e8ued772p8ruw6f3f94fyjsqzcu28
 creation_rules:
-  - path_regex: secrets/[^/]+\.(yaml|json|env|ini)$
+  - path_regex: secrets/.+\.(yaml|json|env|ini)$
     key_groups:
       - age:
           - *admin
