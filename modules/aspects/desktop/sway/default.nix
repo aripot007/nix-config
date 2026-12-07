@@ -1,6 +1,12 @@
 {
   # Sway, ported from an older machine; not fully adjusted to this one yet (GNOME is the daily
   # session). The system half (programs.sway, polkit, swaylock PAM) is in the nixos class.
+  den.aspects.desktop.sway.nixos = {
+    programs.sway.enable = true;
+    security.polkit.enable = true;
+    security.pam.services.swaylock = { };
+  };
+
   den.aspects.desktop.sway.homeManager =
     { pkgs, ... }:
     let

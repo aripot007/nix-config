@@ -9,6 +9,8 @@
     applications.terminal.kitty
     applications.comms.discord
     applications.media.obs
+    gaming.steam
+    gaming.creamlinux
     gaming.speedrun
     gaming.wine
     gaming.minecraft

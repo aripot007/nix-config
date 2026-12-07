@@ -42,8 +42,16 @@ host schema.
 - **Standalone home-manager on NixOS hosts.** Host users have `classes = [ "user" ]`; the home is
   `den.homes.<system>."aristide@<host>"`, so aspects see the real `host` entity.
 - **den tracks `github:denful/den/latest`** (releases only); the 0.20 user→host content split is
-  acknowledged, so a user aspect's NixOS content goes in its `user` class or through an explicit
-  provide.
+  acknowledged.
+- **Hosts accept their users' NixOS content** (`den.schema.host.includes = [ den.batteries.user-aspects ]`,
+  `modules/flake/defaults.nix`; verified). A feature chosen on the user side (`desktop.sway`,
+  `gaming.steam`) keeps its `nixos` and `homeManager` halves in one aspect, included once on
+  `aristide` or `aristide@<host>`. Host-only features (boot, network, GNOME) go in host
+  profiles. Including one aspect on both sides would apply its `nixos` half twice.
+- **Account settings go in the `user` class** (`den.aspects.aristide.user.extraGroups`); per-host
+  ones (password file) on `den.aspects."aristide@<host>".user`.
+- **Non-`.nix` files next to an aspect keep their real name** (`niri.kdl`, not `_niri.kdl`):
+  import-tree only loads `.nix`, and a file's name becomes part of its store path.
 - **Inputs are imported inside the aspect that uses them** (`nixos.imports = [ inputs.x.nixosModules.y ]`).
 - **Per-host values are typed `den.schema.host` options** read as `host.<option>`, not freeform
   attributes, so typos fail evaluation.

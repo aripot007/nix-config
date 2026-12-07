@@ -6,6 +6,11 @@
   den.aspects."aristide@tartiflex" = {
     includes = [ den.aspects.profiles.desktop-home ];
 
+    user = {
+      initialHashedPassword = "$y$j9T$Lvd3ywzpKCyzP1mv/2DTH0$wOMAjMrBWDZUHXArA7061AwnYsPKcF0vzOD6ZPxu6kD";
+      hashedPasswordFile = "/persist/secrets/passwords/aristide";
+    };
+
     homeManager =
       { lib, pkgs, ... }:
       {

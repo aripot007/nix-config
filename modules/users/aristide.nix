@@ -1,4 +1,4 @@
-{ den, ... }:
+{ den, inputs, ... }:
 {
   den.aspects.aristide = {
     includes = [
@@ -6,6 +6,17 @@
       den.batteries.primary-user
       den.aspects.profiles.dev
     ];
+
+    user = {
+      extraGroups = [
+        "wheel"
+        "video"
+        "backups"
+        "audio"
+      ];
+      # Standalone home-manager: the CLI comes with the account.
+      packages = [ inputs.home-manager.packages."x86_64-linux".default ];
+    };
 
     homeManager.programs.git.settings.user = {
       name = "aripot007";
