@@ -5,7 +5,7 @@
 - [x] Phase 1: den skeleton on 26.05, outputs identical to master; nixfmt commit
 - [x] Phase 2: split into aspects, outputs identical
 - [x] Phase 3: `persist` / `persistHome` / `backup` / `unfree` quirks, backup timer, `fs-diff`
-- [ ] Phase 4: host schema (`stateVersion`, `storage.noCoWPartition`)
+- [x] Phase 4: host schema (`stateVersion`, `storage.noCoWPartition`)
 - [ ] Phase 5: nvim on lazyvim-nix + `lang.*` aspects
 - [ ] Phase 6: `flakePath`, `/etc/nixos` + `~/.config/home-manager` symlinks, drop the
       `~/.config/nixos` compat symlink

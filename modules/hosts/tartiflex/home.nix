@@ -1,6 +1,6 @@
 { den, ... }:
 {
-  den.homes.x86_64-linux."aristide@tartiflex" = { };
+  den.homes.x86_64-linux."aristide@tartiflex".stateVersion = "26.05";
 
   # aristide on tartiflex: reaches both the host user and the standalone home.
   den.aspects."aristide@tartiflex" = {
@@ -14,8 +14,6 @@
     homeManager =
       { pkgs, ... }:
       {
-        home.stateVersion = "26.05";
-
         programs.home-manager.enable = true;
 
         # Unknown purpose, carried over as-is: see TODO.md.

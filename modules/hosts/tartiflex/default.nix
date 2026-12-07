@@ -1,6 +1,10 @@
 { den, ... }:
 {
-  den.hosts.x86_64-linux.tartiflex.users.aristide = { };
+  den.hosts.x86_64-linux.tartiflex = {
+    stateVersion = "25.11";
+    storage.noCoWPartition = "/ext4";
+    users.aristide = { };
+  };
 
   den.aspects.tartiflex = {
     includes = with den.aspects; [
@@ -18,8 +22,6 @@
 
     nixos = {
       sops.defaultSopsFile = ../../../secrets/hosts/tartiflex.yaml;
-
-      system.stateVersion = "25.11";
     };
   };
 }
