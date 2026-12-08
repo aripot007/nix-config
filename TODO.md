@@ -35,3 +35,6 @@
 - [ ] **Server or second personal machine arrives** → `modules/hosts/<name>/`, its own age key and
       `.sops.yaml` creation rule, `profiles/server.nix` for the server.
 - [ ] **A remote host needs a standalone home** → `modules/homes/`, including `profiles.dev`.
+- [ ] **nixos-unstable carries nixpkgs 6199c76f81** (discord updater fix, #596428) → drop the
+      `build_info.json` backport in `applications.comms.discord`. Check #598925 (wrapper flags the
+      fix dropped) landed too.
