@@ -16,5 +16,6 @@
     lang.yaml
     agent.claude-code
     agent.opencode
+    agent.agy
   ];
 }
