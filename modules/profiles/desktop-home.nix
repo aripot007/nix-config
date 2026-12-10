@@ -17,5 +17,6 @@
     music.reaper
     music.musescore
     music.tidal
+    music.strudel
   ];
 }
