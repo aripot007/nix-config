@@ -7,6 +7,7 @@
     dev.lazygit
     dev.direnv
     dev.infra
+    dev.gh
     lang.c
     lang.go
     lang.nix
