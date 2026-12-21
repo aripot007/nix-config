@@ -6,6 +6,12 @@
       `journalctl -u rustic-backup` and `sudo rustic -P backup-standard snapshots`. Expect a large
       first standard snapshot (browser profiles and Steam saves were never backed up before).
 
+- [ ] `gaming.wine` (umu + `play`): first `play` online (umu fetches the Steam Linux Runtime),
+      then confirm a DX11 and a DX12 game run, and a run with networking off. If a Japanese
+      visual novel still shows mojibake with `LANG=ja_JP.UTF-8`, add the locale on the NixOS side.
+- [ ] Decide on `~/.wine` (931 MB, now excluded from backups): move games into `~/Games/<game>`
+      or delete it.
+
 ## Backlog
 
 - [ ] Enable docker and libvirt on tartiflex, storing data under `host.storage.noCoWPartition`.
