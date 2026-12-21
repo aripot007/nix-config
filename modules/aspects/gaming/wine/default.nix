@@ -15,6 +15,9 @@
     ];
   };
 
+  # For Japanese games and visual novels run with LANG=ja_JP.UTF-8 in their play.env.
+  den.aspects.gaming.wine.nixos.i18n.extraLocales = [ "ja_JP.UTF-8/UTF-8" ];
+
   den.aspects.gaming.wine.homeManager =
     { pkgs, ... }:
     let
