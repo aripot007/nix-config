@@ -24,5 +24,19 @@
         pkgs.ghidra
         pkgs.rizin
       ];
+
+      # Declarative stand-in for `rea setup --client opencode`, which would rewrite the app-owned
+      # opencode.jsonc and copy the skill into ~/.agents. Only takes effect where agent.opencode
+      # enables programs.opencode. The wrapped binary carries the Ghidra environment.
+      programs.opencode = {
+        settings.mcp.servers.rea = {
+          type = "local";
+          command = [
+            "${rea}/bin/rea"
+            "mcp"
+          ];
+        };
+        skills.reverse-engineer-anything = "${rea-upstream}/lib/node_modules/rea-agents/skills/reverse-engineer-anything";
+      };
     };
 }
