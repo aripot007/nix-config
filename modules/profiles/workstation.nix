@@ -5,6 +5,7 @@
     profiles.base
     network.networkmanager
     network.avahi
+    network.vpn
     desktop.printing
     desktop.fonts
     desktop.gnome
