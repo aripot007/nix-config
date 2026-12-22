@@ -10,6 +10,7 @@
     dev.gh
     lang.c
     lang.go
+    lang.json
     lang.nix
     lang.python
     lang.rust
