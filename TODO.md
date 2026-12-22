@@ -12,6 +12,10 @@
 - [ ] Decide on `~/.wine` (931 MB, now excluded from backups): move games into `~/Games/<game>`
       or delete it.
 
+- [ ] `ai.llama-server`: move the model to `~/.local/share/models/`, `systemctl --user start
+      llama-server@Hy-MT3-1.8B-Q4_K_M`, then point LunaTranslator (under umu) at
+      `http://127.0.0.1:8080/v1` and check it translates.
+
 ## Backlog
 
 - [ ] Enable docker and libvirt on tartiflex, storing data under `host.storage.noCoWPartition`.

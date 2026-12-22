@@ -7,6 +7,7 @@
     includes = [
       den.aspects.profiles.desktop-home
       den.aspects.dev.reverse-engineering
+      den.aspects.ai.llama-server
     ];
 
     user = {
@@ -18,6 +19,9 @@
       { pkgs, ... }:
       {
         programs.home-manager.enable = true;
+
+        # llama-server on the RX 7700S (Vulkan1 is the 860M iGPU).
+        systemd.user.services."llama-server@".Service.Environment = [ "LLAMA_ARG_DEVICE=Vulkan0" ];
 
         # Unknown purpose, carried over as-is: see TODO.md.
         home.packages = [ pkgs.libX11.dev ];
