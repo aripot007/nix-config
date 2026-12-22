@@ -21,6 +21,12 @@
 
     homeManager.programs.tmux.enable = true;
 
+    # Managed bash: its profile sources hm-session-vars.sh, without which no home.sessionVariables
+    # reach the session.
+    homeManager.programs.bash.enable = true;
+    # uv installs its tools here.
+    homeManager.home.sessionPath = [ "$HOME/.local/bin" ];
+
     homeManager.programs.git.settings.user = {
       name = "aripot007";
       email = "32022176+aripot007@users.noreply.github.com";
