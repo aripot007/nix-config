@@ -9,6 +9,9 @@
 - [ ] `gaming.wine` (umu + `play`): first `play` online (umu fetches the Steam Linux Runtime),
       then confirm a DX11 and a DX12 game run, a run with networking off, and a Japanese visual
       novel with `LANG=ja_JP.UTF-8` in its `play.env`.
+- [ ] `gaming.heroic`: log in to Epic and GOG, check `GE-Proton-nix` is listed as a Wine version,
+      run one game with it, then confirm its saves land under
+      `~/Games/Heroic/Prefixes/<game>/drive_c/users/` (the only part of a prefix backed up).
 - [ ] Decide on `~/.wine` (931 MB, now excluded from backups): move games into `~/Games/<game>`
       or delete it.
 
