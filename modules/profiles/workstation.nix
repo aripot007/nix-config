@@ -9,6 +9,5 @@
     desktop.printing
     desktop.fonts
     desktop.gnome
-    audio.musnix
   ];
 }

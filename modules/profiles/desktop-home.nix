@@ -15,9 +15,5 @@
     gaming.wine
     gaming.minecraft
     gaming.heroic
-    music.reaper
-    music.musescore
-    music.tidal
-    music.strudel
   ];
 }

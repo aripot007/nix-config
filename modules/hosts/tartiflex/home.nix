@@ -6,6 +6,7 @@
   den.aspects."aristide@tartiflex" = {
     includes = [
       den.aspects.profiles.desktop-home
+      den.aspects.profiles.music
       den.aspects.dev.reverse-engineering
       den.aspects.ai.llama-server
     ];
